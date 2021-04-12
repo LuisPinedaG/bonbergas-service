@@ -25,6 +25,9 @@
 	<profiles>
 		<profile>
 			<id>dev</id>
+			<activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
             <properties>
                 <packaging.type>jar</packaging.type>
                 <runProfile>dev</runProfile>
@@ -32,9 +35,6 @@
 		</profile>
 		<profile>
 			<id>prod</id>
-			<activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
             <properties>
                 <packaging.type>war</packaging.type>
                 <runProfile>prod</runProfile>

@@ -19,7 +19,4 @@ public class ExampleRepositoryImpl implements ExampleRepository {
 	public List<String> listar() {
 		return Arrays.asList(jdbc.getClass().getName());
 	}
-
-
-
 }
