@@ -14,7 +14,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.core.env.Environment;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.datasource.lookup.JndiDataSourceLookup;
+import org.springframework.jdbc.datasource.DelegatingDataSource;
+import org.springframework.jndi.JndiTemplate;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
@@ -26,7 +27,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Configuration
+@Slf4j
 public class DatasourceConfig {
 	
 	@Autowired
@@ -51,7 +55,14 @@ public class DatasourceConfig {
     public DataSource carpadbDataSource() {
 		var jndiName = env.getProperty("ds.carpadb.jndi-name");
 		if (jndiName != null) {
-			return new JndiDataSourceLookup().getDataSource(jndiName);
+			try {
+				var template = new JndiTemplate();
+				var ds = (DataSource) template.lookup(jndiName);
+				return new DelegatingDataSource(ds);
+			} catch (Exception ex) {
+				log.error("No se puede obtener el JNDI " + jndiName, ex);
+				return null;
+			}
 		} else {
 			return DataSourceBuilder.create().build();
 		}
@@ -96,7 +107,14 @@ public class DatasourceConfig {
     public DataSource hanaDataSource() {
 		var jndiName = env.getProperty("ds.hana.jndi-name");
 		if (jndiName != null) {
-			return new JndiDataSourceLookup().getDataSource(jndiName);
+			try {
+				var template = new JndiTemplate();
+				var ds = (DataSource) template.lookup(jndiName);
+				return new DelegatingDataSource(ds);
+			} catch (Exception ex) {
+				log.error("No se puede obtener el JNDI " + jndiName, ex);
+				return null;
+			}
 		} else {
 			return DataSourceBuilder.create().build();
 		}
