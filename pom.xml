@@ -10,10 +10,10 @@
 		<relativePath />
 	</parent>
 
-	<groupId>pe.cartonesdelpacifico</groupId>
-	<artifactId>template-service</artifactId>
+	<groupId>pe.blc</groupId>
+	<artifactId>huacho-service</artifactId>
 	<version>1.0</version>
-	<name>template-service</name>
+	<name>huacho-service</name>
 	<packaging>${packaging.type}</packaging>
 
 	<properties>
@@ -26,29 +26,29 @@
 		<profile>
 			<id>dev</id>
 			<activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <properties>
-                <packaging.type>jar</packaging.type>
-                <runProfile>dev</runProfile>
-            </properties>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<properties>
+				<packaging.type>jar</packaging.type>
+				<runProfile>dev</runProfile>
+			</properties>
 		</profile>
 		<profile>
 			<id>prod</id>
-            <properties>
-                <packaging.type>war</packaging.type>
-                <runProfile>prod</runProfile>
-            </properties>
-            <dependencies>
-            	<dependency>
-            		<groupId>org.springframework.boot</groupId>
-            		<artifactId>spring-boot-starter-tomcat</artifactId>
-            		<scope>provided</scope>
-            	</dependency>
-            </dependencies>
-            <build>
-            	<finalName>${project.artifactId}</finalName>
-            </build>
+			<properties>
+				<packaging.type>war</packaging.type>
+				<runProfile>prod</runProfile>
+			</properties>
+			<dependencies>
+				<dependency>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-starter-tomcat</artifactId>
+					<scope>provided</scope>
+				</dependency>
+			</dependencies>
+			<build>
+				<finalName>${project.artifactId}</finalName>
+			</build>
 		</profile>
 	</profiles>
 
@@ -93,12 +93,6 @@
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.sap.cloud.db.jdbc</groupId>
-			<artifactId>ngdbc</artifactId>
-			<version>2.4.64</version>
-			<type>jar</type>
-		</dependency>
-		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-configuration-processor</artifactId>
 			<optional>true</optional>
@@ -118,11 +112,6 @@
 			<artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.cartonesdelpacifico</groupId>
-			<artifactId>carto-util</artifactId>
-			<version>${cartopac.util.version}</version>
-		</dependency>
-		<dependency>
 			<groupId>com.querydsl</groupId>
 			<artifactId>querydsl-jpa</artifactId>
 		</dependency>
@@ -135,8 +124,12 @@
 			<groupId>com.querydsl</groupId>
 			<artifactId>querydsl-apt</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+		</dependency>
 	</dependencies>
-	
+
 	<build>
 		<plugins>
 			<plugin>
@@ -161,5 +154,5 @@
 			</plugin>
 		</plugins>
 	</build>
-	
+
 </project>
