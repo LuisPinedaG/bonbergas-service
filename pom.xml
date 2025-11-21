@@ -11,9 +11,9 @@
 	</parent>
 
 	<groupId>pe.blc</groupId>
-	<artifactId>huacho-service</artifactId>
+	<artifactId>bonbergas-service</artifactId>
 	<version>1.0</version>
-	<name>huacho-service</name>
+	<name>bonbergas-service</name>
 	<packaging>${packaging.type}</packaging>
 
 	<properties>
